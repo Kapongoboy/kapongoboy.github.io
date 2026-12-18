@@ -1,115 +1,161 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <link rel="icon" href="./assets/genham_crop.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plamedi Luis — Act II: WHAT I'VE WROUGHT</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Sacramento&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="styles/style.css" rel="stylesheet" type="text/css" media="all">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap" rel="stylesheet" />
+    <link href="styles/style.css" rel="stylesheet" type="text/css" media="all" />
   </head>
-  <body>
-    <!-- GPU-Accelerated Analog SVG Film Grain Overlay -->
-    <svg class="film-grain-svg" style="display:none;">
-      <filter id="film-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" />
-      </filter>
-    </svg>
-    <div class="film-grain-overlay"></div>
+  <body data-page="showcase">
+    <canvas id="living-canvas" aria-hidden="true"></canvas>
 
-    <div class="nav">
-      <a href="index.html">
-        <img class="genham" src="./assets/genham_crop.png" alt="logo">
-      </a>
-      <div id="navlinks">
-        <a href="index.html">ME</a>
-        <a href="about.html">ABOUT</a>
-        <a id="active" href="showcase.html">SHOWCASE</a>
-        <a href="blog.html">BLOG</a>
+    <div class="manga-stage" aria-hidden="true">
+      <div class="manga-layer manga-pos-armor">
+        <img src="./assets/manga/berserk-armor.webp" alt="" decoding="async" />
+        <div class="manga-tint"></div>
       </div>
-      <a href="javascript:void(0);" class="icon">
-        <i class="fa fa-bars"></i>
-      </a>
     </div>
 
-    <div id="main">
-      <div class="cinematic-slate" style="padding: 4rem 2rem;">
-        <div class="scene-slug">INT. A ROOM — PROBABLY GITHUB</div>
-        <h2 class="scene-title">SCENE 24: To be gorgeous, you must first be seen</h2>
+    <div class="site-shell">
+      <header class="site-nav slab-dark">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="./assets/genham_crop.png" alt="Plamedi Luis logo" width="30" height="30" />
+          <span class="brand-label">FILE // KAPONGOBOY</span>
+        </a>
 
-        <p style="text-align: center; font-style: italic; margin-bottom: 3rem; font-family: var(--font-serif); font-size: 1.2rem;">
-          “Bits and bobs that I've worked on and am particularly proud of”
-        </p>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-        <!-- Focus rack sibling blur wrapper -->
-        <div class="projects focus-pull-container">
-          
-          <div class="project-card">
-            <h2>Li8Z — CHIP-8 Emulator</h2>
-            <p>
-              An emulation of the classic CHIP-8 virtual machine. Built in Zig, prioritizing manual memory allocation, low-level pointer arithmetic, and zero-cost abstractions.
-            </p>
-            <ul>
+        <nav id="navlinks" class="nav-links" aria-label="Primary">
+          <a href="index.html">ME</a>
+          <a href="about.html">ABOUT</a>
+          <a href="showcase.html" aria-current="page">SHOWCASE</a>
+          <a href="blog.html">BLOG</a>
+        </nav>
+      </header>
+
+      <main id="main" class="stack-list">
+        <section class="slab-dark slab-alt slab-pad-lg">
+          <p class="mono-slug">INT. A ROOM — PROBABLY GITHUB</p>
+          <h1 class="page-title">SCENE 24: To be gorgeous, you must first be seen</h1>
+          <p class="hero-eyebrow" style="margin-top:0.85rem;">“Bits and bobs that I've worked on and am particularly proud of”</p>
+        </section>
+
+        <section class="grid-12">
+          <div class="col-4 slab-dark project-meta-slab">
+            <div>
+              <span class="project-index">01</span>
+              <h2 class="section-heading">Li8Z — CHIP-8 Emulator</h2>
+              <p class="mono-meta" style="margin-top:0.45rem;">Zig · Raylib · WebAssembly</p>
+            </div>
+            <a href="https://github.com/Kapongoboy/li8z" target="_blank" rel="noopener noreferrer" class="btn-accent">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.089-.744.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.49 11.49 0 0 1 3.004-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.622-5.48 5.92.43.372.815 1.102.815 2.222 0 1.605-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 22.296 24 17.798 24 12.5 24 5.87 18.627.5 12 .5z" />
+              </svg>
+              View on GitHub ↗
+            </a>
+          </div>
+          <div class="col-8 slab-dark slab-alt slab-pad">
+            <div class="prose-measure">
+              <p>An emulation of the classic CHIP-8 virtual machine. Built in Zig, prioritizing manual memory allocation, low-level pointer arithmetic, and zero-cost abstractions.</p>
+            </div>
+            <ul class="project-specs">
               <li><strong>ARCHITECTURE:</strong> Complete reconstruction of the CHIP-8 instruction set. Thirty-five opcodes executed in sequence.</li>
               <li><strong>INTERFACE:</strong> Compiles to WebAssembly, rendering a 64x32 monochrome grid in any modern browser.</li>
               <li><strong>SIGNAL:</strong> Low-frequency square wave audio synthesis, triggered by keyboard input for tactile feedback.</li>
               <li>Built with Zig, Raylib, and WebAssembly.</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/Kapongoboy/li8z" target="_blank" class="project-button">
-                <i class="fa fa-github"></i> View on GitHub
-              </a>
-            </div>
           </div>
+        </section>
 
-          <div class="project-card">
-            <h2>Brainoof — Esoteric Language Interpreter</h2>
-            <p>
-              An interpreter for a minimalist esoteric language. Rebuilt in Rust to enforce strict safety guarantees across a highly constrained instruction set.
-            </p>
-            <ul>
+        <section class="grid-12">
+          <div class="col-4 slab-dark project-meta-slab">
+            <div>
+              <span class="project-index">02</span>
+              <h2 class="section-heading">Brainoof — Esoteric Language Interpreter</h2>
+              <p class="mono-meta" style="margin-top:0.45rem;">Rust · Python</p>
+            </div>
+            <a href="https://github.com/Kapongoboy/mindsuck" target="_blank" rel="noopener noreferrer" class="btn-accent">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0.5C5.37 0.5 0 5.87 0 12.5c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.333-1.755-1.333-1.755-1.089-.744.083-.729.083-.729 1.205.084 1.84 1.237 1.84 1.237 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.332-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.49 11.49 0 0 1 3.004-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.622-5.48 5.92.43.372.815 1.102.815 2.222 0 1.605-.015 2.9-.015 3.293 0 .32.216.694.825.576C20.565 22.296 24 17.798 24 12.5 24 5.87 18.627.5 12 .5z" />
+              </svg>
+              View on GitHub ↗
+            </a>
+          </div>
+          <div class="col-8 slab-dark slab-alt slab-pad">
+            <div class="prose-measure">
+              <p>An interpreter for a minimalist esoteric language. Rebuilt in Rust to enforce strict safety guarantees across a highly constrained instruction set.</p>
+            </div>
+            <ul class="project-specs">
               <li><strong>DIALECT:</strong> A minimalist Brainfuck interpreter built on a single-pointer, 30,000-cell array.</li>
               <li><strong>IMPLEMENTATION:</strong> Written in Rust. Leverages strict ownership rules to eliminate safety overhead.</li>
               <li><strong>PARALLEL:</strong> Includes a clean Python implementation, serving as a secondary reference model.</li>
             </ul>
-            <div class="project-links">
-              <a href="https://github.com/Kapongoboy/mindsuck" target="_blank" class="project-button">
-                <i class="fa fa-github"></i> View on GitHub
-              </a>
-            </div>
           </div>
+        </section>
 
-          <div class="project-card">
-            <h2>Curriculum Vitae — The ***** Maker</h2>
-            <p>
-              A structured record of engineering credentials, professional history, and core technical proficiencies. Documented proof of systems designed, maintained, and delivered.
-            </p>
-            <ul>
+        <section class="grid-12">
+          <div class="col-4 slab-dark project-meta-slab">
+            <div>
+              <span class="project-index">03</span>
+              <h2 class="section-heading">Curriculum Vitae — The ***** Maker</h2>
+              <p class="mono-meta" style="margin-top:0.45rem;">Engineering · Systems · PDF</p>
+            </div>
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="btn-accent">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              View CV ↗
+            </a>
+          </div>
+          <div class="col-8 slab-dark slab-alt slab-pad">
+            <div class="prose-measure">
+              <p>A structured record of engineering credentials, professional history, and core technical proficiencies. Documented proof of systems designed, maintained, and delivered.</p>
+            </div>
+            <ul class="project-specs">
               <li><strong>SYSTEMS:</strong> Low-level software development, signal processing, and real-time electronic systems.</li>
               <li><strong>HISTORY:</strong> Proven track record of system maintenance, codebase migration, and professional delivery.</li>
               <li><strong>ACADEMICS:</strong> Formal credentials in electronic engineering and computer architecture.</li>
               <li><strong>UTILITIES:</strong> Day-to-day proficiency in Python, C, Rust, and Zig.</li>
             </ul>
-            <div class="project-links">
-              <a href="assets/cv.pdf" target="_blank" class="project-button">
-                <i class="fa fa-file-pdf-o"></i> View CV
-              </a>
+          </div>
+        </section>
+
+        <footer class="grid-12 neighbor-footer">
+          <div class="col-5 slab-dark neighbor-left">
+            <div>
+              <p class="mono-slug">COLOPHON // MON AMIE</p>
+              <h2 class="section-heading" style="margin-top:0.45rem;">PLAINOLDCHEESE</h2>
+              <p class="mono-meta" style="margin:0.45rem 0 0 0;">Kevin's corner of Neocities — neighboring digital haunt.</p>
             </div>
+            <a class="btn-accent" href="https://plainoldcheese.neocities.org/" target="_blank" rel="noopener noreferrer">
+              Visit Neighbor ↗
+            </a>
           </div>
 
-        </div>
-
-        <div class="sous">
-          <h2>Mon Amie</h2>
-          <a href="https://plainoldcheese.neocities.org/" target="_blank">
-            <img src="https://mitzyrie.neocities.org/index/buttons/poc.gif" alt="plainoldcheese's site">
-          </a>
-        </div>
-      </div>
+          <div class="col-7 slab-paper neighbor-right">
+            <div>
+              <span class="mono-slug" style="color:var(--paper-accent);">NEOCITIES // WEB BUTTON</span>
+              <p class="neighbor-note">“Mon Amie — click the stamp to step next door.”</p>
+            </div>
+            <a class="pixel-button-stage" href="https://plainoldcheese.neocities.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit plainoldcheese on Neocities">
+              <img src="https://mitzyrie.neocities.org/index/buttons/poc.gif" alt="plainoldcheese's site" width="176" height="62" loading="lazy" />
+            </a>
+          </div>
+        </footer>
+      </main>
     </div>
 
     <script src="src/main.js"></script>

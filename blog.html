@@ -1,191 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <link rel="icon" href="./assets/genham_crop.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plamedi Luis — Act III: IS THIS ALL THAT I AM</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Sacramento&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link href="styles/style.css" rel="stylesheet" type="text/css" media="all">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Inter:wght@700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&display=swap" rel="stylesheet" />
+    <link href="styles/style.css" rel="stylesheet" type="text/css" media="all" />
   </head>
-  <body>
-    <!-- GPU-Accelerated Analog SVG Film Grain Overlay -->
-    <svg class="film-grain-svg" style="display:none;">
-      <filter id="film-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" result="noise" />
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" />
-      </filter>
-    </svg>
-    <div class="film-grain-overlay"></div>
+  <body data-page="blog">
+    <canvas id="living-canvas" aria-hidden="true"></canvas>
 
-    <div class="nav">
-      <a href="index.html">
-        <img class="genham" src="./assets/genham_crop.png" alt="logo">
-      </a>
-      <div id="navlinks">
-        <a href="index.html">ME</a>
-        <a href="about.html">ABOUT</a>
-        <a href="showcase.html">SHOWCASE</a>
-        <a id="active" href="blog.html">BLOG</a>
+    <div class="manga-stage" aria-hidden="true">
+      <div class="manga-layer manga-native manga-pos-stars">
+        <img src="./assets/manga/punpun-stars.webp" alt="" decoding="async" />
+        <div class="manga-tint"></div>
       </div>
-      <a href="javascript:void(0);" class="icon">
-        <i class="fa fa-bars"></i>
-      </a>
     </div>
 
-    <div id="main">
-      <div class="cinematic-slate" style="padding: 4rem 2rem;">
-        <div class="scene-slug">EXT. LIFE — WE OUSSIDE OR?</div>
-        <h2 class="scene-title">SCENE 27: I WANT EVERYTHING AND I WANT TO WANT LESS.</h2>
+    <div class="site-shell">
+      <header class="site-nav slab-dark">
+        <a class="brand-link" href="index.html">
+          <img class="brand-logo" src="./assets/genham_crop.png" alt="Plamedi Luis logo" width="30" height="30" />
+          <span class="brand-label">FILE // KAPONGOBOY</span>
+        </a>
 
-        <p style="text-align: center; font-style: italic; margin-bottom: 3rem; font-family: var(--font-serif); font-size: 1.2rem;">
-          "thoughts, or fragments of thoughts. Nothing is particularly intended, but I am willing to listen."
-        </p>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
 
-        <!-- Focus rack sibling blur wrapper -->
-        <div class="focus-pull-container">
+        <nav id="navlinks" class="nav-links" aria-label="Primary">
+          <a href="index.html">ME</a>
+          <a href="about.html">ABOUT</a>
+          <a href="showcase.html">SHOWCASE</a>
+          <a href="blog.html" aria-current="page">BLOG</a>
+        </nav>
+      </header>
 
-          <!-- Review: The Drama -->
-          <article onclick="window.open('https://letterboxd.com/kapongoboy/film/the-drama/', '_blank')">
-            <time>16-12-2026 — 4 OF 5 STARS</time>
-            <h3>THE DRAMA (2026) dir. Kristoffer Borgli</h3>
+      <main id="main" class="stack-list">
+        <section class="slab-dark slab-alt slab-pad-lg">
+          <p class="mono-slug">EXT. LIFE — WE OUSSIDE OR?</p>
+          <h1 class="page-title">SCENE 27: I WANT EVERYTHING AND I WANT TO WANT LESS.</h1>
+          <p class="hero-eyebrow" style="margin-top:0.85rem;">"thoughts, or fragments of thoughts. Nothing is particularly intended, but I am willing to listen."</p>
+        </section>
 
-            <a class="review-cover" href="https://letterboxd.com/film/the-drama/" target="_blank">
-              <img alt="The Drama" src="assets/the-drama.jpg" />
-            </a>
-
-            <div class="character-name review-indent">ME</div>
-            <p class="review-indent">
-              You could argue that any narrative of enough repute eventually collapses into the singular genre of tragicomedy.
-              <br><br>
-              Usually I cringe when the inevitable "trough" in a romcom hits. Even though he likes her now, he originally seduced her for her family connections. She thought she only cared about her career, and now she feels like she made the wrong choice.
-              <br><br>
-              As a child, these scenes made me endlessly uncomfortable. So much so that I started blocking my ears when they came on.
-              <br><br>
-              The honorable romcom genre is unfortunately past its halcyon days of Cameron Diaz sex appeal and Sandra Bullock cool-girlisms, so outside of rewatches, I haven't really gotten a chance to test ye ol' reflexes and see whether I still flinch at those moments.
-              <br><br>
-              All this to say, The Drama feels like exposure therapy for that moment. It takes the "trough" and makes it the driving narrative of what you could still defend as a romcom (or maybe I wasn't supposed to be laughing?).
-              <br><br>
-              It distills the fundamental essence of every romcom's darkest 10 minutes (the humiliation ritual, the surrealism, the misunderstandings, the exaggerations, the outlandish premises) into a variation piece interpreting its different faces over a runtime that didn't overstay its welcome.
-              <br><br>
-              I might've also just been in a good mood when I watched this. I like it.
-            </p>
-            <div class="review-footer">
-              <a href="https://letterboxd.com/kapongoboy/films/reviews/" target="_blank">View all my reviews on Letterboxd</a>
+        <!-- Review: The Drama -->
+        <article class="grid-12 grid-align-start review-row">
+          <div class="col-4 slab-dark review-meta-slab">
+            <div class="review-meta-head">
+              <span class="mono-meta">REEL 01</span>
+              <time class="mono-meta" datetime="2026-12-16">16-12-2026</time>
             </div>
-          </article>
-
-          <!-- Review 0: Moonlight -->
-          <article onclick="window.open('https://letterboxd.com/kapongoboy/film/moonlight-2016/', '_blank')">
-            <time>22-11-2026 — 5 OF 5 STARS</time>
-            <h3>MOONLIGHT (2016) dir. Barry Jenkins</h3>
-
-            <a class="review-cover" href="https://letterboxd.com/film/moonlight-2016/" target="_blank">
-              <img alt="Moonlight" src="assets/moonlight.jpg" />
-            </a>
-
-            <div class="character-name review-indent">ME</div>
-            <p class="review-indent">
-              This was a long time coming. I knew I would love it, yet I feared I would see something intimately familiar.
-              <br><br>
-              I've been turning evil over in my head lately: what evil is, what it means to be evil, what it means to do evil. Unfortunately, that line of reasoning leads you to the well-worn threshold of truth itself.
-              <br><br>
-              When I'm feeling particularly insufferable, I enjoy arguing the obvious. All is perceived, and therefore the kernel of truth, its axiomatic rightness, is decided by jury.
-              <br><br>
-              When someone asks whether you're a good person, the half-light of your own first person makes you a compromised witness. What if they ask your mother? Your friends? What if everyone who has ever truly known you were empaneled; would their verdict be the truth?
-              <br><br>
-              For a day, or maybe only a few hours, I thought I'd stumbled upon a definition of evil I could rest my weight on: it's all in the intent. If you know for a fact (forgive the assumption that fact is, in fact, fact) that what you're about to do will hurt someone, and that knowledge becomes the motive, then you are committing evil. The devil is in the context.
-              <br><br>
-              I know, I believe, that the people who love and hurt me are not evil. That doesn't make it hurt less. In their company, I find myself.
-            </p>
-            <div class="review-footer">
-              <a href="https://letterboxd.com/kapongoboy/films/reviews/" target="_blank">View all my reviews on Letterboxd</a>
+            <div class="review-meta-body">
+              <a class="review-poster-link" href="https://letterboxd.com/film/the-drama/" target="_blank" rel="noopener noreferrer">
+                <img class="review-poster" alt="The Drama poster" src="assets/the-drama.jpg" width="196" height="294" />
+              </a>
+              <div class="review-meta-details">
+                <span class="rating-pill">4 OF 5 STARS</span>
+                <p class="mono-meta review-meta-tag">FILM // LETTERBOXD</p>
+                <a class="review-meta-link" href="https://letterboxd.com/kapongoboy/film/the-drama/" target="_blank" rel="noopener noreferrer">LOG ENTRY ↗</a>
+              </div>
             </div>
-          </article>
-
-          <!-- Review 1: Heart the Lover -->
-          <article onclick="window.open('https://www.goodreads.com/review/show/8616243199', '_blank')">
-            <time>20-05-2026 — 4 OF 5 STARS</time>
-            <h3>HEART THE LOVER by Lily King</h3>
-            
-            <a class="review-cover" href="https://www.goodreads.com/book/show/228110489-heart-the-lover" target="_blank">
-              <img alt="Heart the Lover" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745508457l/228110489._SX98_.jpg" />
-            </a>
-
-            <div class="character-name review-indent">ME</div>
-            <p class="review-indent">
-              Sometimes it felt overwhelming, just how long life can take. You're 15, then you're almost 30, but even then it feels like you've been here too long, but not long enough. The longer I'm here, the more mistakes I pile up, god don't let them catch me.
-            </p>
-            <div class="review-footer">
-              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank">View all my reviews on Goodreads</a>
+          </div>
+          <div class="col-8 slab-paper review-body-slab">
+            <h2 class="section-heading">
+              <a class="review-title-link" href="https://letterboxd.com/kapongoboy/film/the-drama/" target="_blank" rel="noopener noreferrer">
+                THE DRAMA <span class="review-year">(2026)</span>
+              </a>
+            </h2>
+            <p class="review-cue">dir. Kristoffer Borgli — CUE: ME</p>
+            <div class="prose-measure">
+              <p>You could argue that any narrative of enough repute eventually collapses into the singular genre of tragicomedy.</p>
+              <p>Usually I cringe when the inevitable "trough" in a romcom hits. Even though he likes her now, he originally seduced her for her family connections. She thought she only cared about her career, and now she feels like she made the wrong choice.</p>
+              <p>As a child, these scenes made me endlessly uncomfortable. So much so that I started blocking my ears when they came on.</p>
+              <p>The honorable romcom genre is unfortunately past its halcyon days of Cameron Diaz sex appeal and Sandra Bullock cool-girlisms, so outside of rewatches, I haven't really gotten a chance to test ye ol' reflexes and see whether I still flinch at those moments.</p>
+              <p>All this to say, The Drama feels like exposure therapy for that moment. It takes the "trough" and makes it the driving narrative of what you could still defend as a romcom (or maybe I wasn't supposed to be laughing?).</p>
+              <p>It distills the fundamental essence of every romcom's darkest 10 minutes (the humiliation ritual, the surrealism, the misunderstandings, the exaggerations, the outlandish premises) into a variation piece interpreting its different faces over a runtime that didn't overstay its welcome.</p>
+              <p>I might've also just been in a good mood when I watched this. I like it.</p>
             </div>
-          </article>
-
-          <!-- Review 2: The Agony of Eros -->
-          <article onclick="window.open('https://www.goodreads.com/review/show/7319771561', '_blank')">
-            <time>14-02-2025 — 3 OF 5 STARS</time>
-            <h3>THE AGONY OF EROS by Byung-Chul Han</h3>
-            
-            <a class="review-cover" href="https://www.goodreads.com/book/show/34848070-the-agony-of-eros" target="_blank">
-              <img alt="The Agony of Eros" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492050857l/34848070._SX98_.jpg" />
-            </a>
-
-            <div class="character-name review-indent">ME</div>
-            <p class="review-indent">
-              Low-key, reads more like an extract from a dissertation than something meant for everyone to read and explore the ideas presented.
-              <br><br>
-              I enjoyed the central theme of experiencing Eros through the negative. The idea of abandoning the self in pursuit of the Other has always been attractive to me, but there is an underlying danger. For the endeavour to succeed, requires mutual self-destruction, without it, what are you left with but violence?
-            </p>
             <div class="review-footer">
-              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank">View all my reviews on Goodreads</a>
+              <a href="https://letterboxd.com/kapongoboy/film/the-drama/" target="_blank" rel="noopener noreferrer">Read on Letterboxd ↗</a>
+              <a href="https://letterboxd.com/kapongoboy/films/reviews/" target="_blank" rel="noopener noreferrer">View all my reviews on Letterboxd</a>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <!-- Review 3: The Writing Life -->
-          <article onclick="window.open('https://www.goodreads.com/review/show/7132380270', '_blank')">
-            <time>29-12-2024 — 3 OF 5 STARS</time>
-            <h3>THE WRITING LIFE by Annie Dillard</h3>
-            
-            <a class="review-cover" href="https://www.goodreads.com/book/show/12530.The_Writing_Life" target="_blank">
-              <img alt="The Writing Life" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1418306701l/12530._SX98_.jpg" />
-            </a>
-
-            <div class="character-name review-indent">ME</div>
-            <p class="review-indent">
-              At first, I wasn't really on board with the thesis of the book. I started reading it while waiting for my sister to get her prescriptions from the optometrist at a government hospital. And, sitting there amidst all the need, the descriptions of writing as this harrowing and dangerous endeavor felt ridiculous if not insensitive.
-              <br><br>
-              Now far away from the hospital, finishing it on a Sunday morning with what was probably the capstone anecdote, of the geology professor stunt pilot, David Rahm, I see the urgency. The title of the book is the writing life. And though the instrument of inspection is writing, the book is about life itself.
-            </p>
+        <!-- Review: Moonlight -->
+        <article class="grid-12 grid-align-start review-row">
+          <div class="col-4 slab-dark review-meta-slab">
+            <div class="review-meta-head">
+              <span class="mono-meta">REEL 02</span>
+              <time class="mono-meta" datetime="2026-11-22">22-11-2026</time>
+            </div>
+            <div class="review-meta-body">
+              <a class="review-poster-link" href="https://letterboxd.com/film/moonlight-2016/" target="_blank" rel="noopener noreferrer">
+                <img class="review-poster" alt="Moonlight poster" src="assets/moonlight.jpg" loading="lazy" decoding="async" width="196" height="294" />
+              </a>
+              <div class="review-meta-details">
+                <span class="rating-pill">5 OF 5 STARS</span>
+                <p class="mono-meta review-meta-tag">FILM // LETTERBOXD</p>
+                <a class="review-meta-link" href="https://letterboxd.com/kapongoboy/film/moonlight-2016/" target="_blank" rel="noopener noreferrer">LOG ENTRY ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-8 slab-paper review-body-slab">
+            <h2 class="section-heading">
+              <a class="review-title-link" href="https://letterboxd.com/kapongoboy/film/moonlight-2016/" target="_blank" rel="noopener noreferrer">
+                MOONLIGHT <span class="review-year">(2016)</span>
+              </a>
+            </h2>
+            <p class="review-cue">dir. Barry Jenkins — CUE: ME</p>
+            <div class="prose-measure">
+              <p>This was a long time coming. I knew I would love it, yet I feared I would see something intimately familiar.</p>
+              <p>I've been turning evil over in my head lately: what evil is, what it means to be evil, what it means to do evil. Unfortunately, that line of reasoning leads you to the well-worn threshold of truth itself.</p>
+              <p>When I'm feeling particularly insufferable, I enjoy arguing the obvious. All is perceived, and therefore the kernel of truth, its axiomatic rightness, is decided by jury.</p>
+              <p>When someone asks whether you're a good person, the half-light of your own first person makes you a compromised witness. What if they ask your mother? Your friends? What if everyone who has ever truly known you were empaneled; would their verdict be the truth?</p>
+              <p>For a day, or maybe only a few hours, I thought I'd stumbled upon a definition of evil I could rest my weight on: it's all in the intent. If you know for a fact (forgive the assumption that fact is, in fact, fact) that what you're about to do will hurt someone, and that knowledge becomes the motive, then you are committing evil. The devil is in the context.</p>
+              <p>I know, I believe, that the people who love and hurt me are not evil. That doesn't make it hurt less. In their company, I find myself.</p>
+            </div>
             <div class="review-footer">
-              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank">View all my reviews on Goodreads</a>
+              <a href="https://letterboxd.com/kapongoboy/film/moonlight-2016/" target="_blank" rel="noopener noreferrer">Read on Letterboxd ↗</a>
+              <a href="https://letterboxd.com/kapongoboy/films/reviews/" target="_blank" rel="noopener noreferrer">View all my reviews on Letterboxd</a>
             </div>
-          </article>
+          </div>
+        </article>
 
+        <!-- Review: Heart the Lover -->
+        <article class="grid-12 grid-align-start review-row">
+          <div class="col-4 slab-dark review-meta-slab">
+            <div class="review-meta-head">
+              <span class="mono-meta">REEL 03</span>
+              <time class="mono-meta" datetime="2026-05-20">20-05-2026</time>
+            </div>
+            <div class="review-meta-body">
+              <a class="review-poster-link" href="https://www.goodreads.com/book/show/228110489-heart-the-lover" target="_blank" rel="noopener noreferrer">
+                <img class="review-poster" alt="Heart the Lover cover" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1745508457l/228110489._SX98_.jpg" loading="lazy" decoding="async" />
+              </a>
+              <div class="review-meta-details">
+                <span class="rating-pill">4 OF 5 STARS</span>
+                <p class="mono-meta review-meta-tag">BOOK // GOODREADS</p>
+                <a class="review-meta-link" href="https://www.goodreads.com/review/show/8616243199" target="_blank" rel="noopener noreferrer">LOG ENTRY ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-8 slab-paper review-body-slab">
+            <h2 class="section-heading">
+              <a class="review-title-link" href="https://www.goodreads.com/review/show/8616243199" target="_blank" rel="noopener noreferrer">
+                HEART THE LOVER
+              </a>
+            </h2>
+            <p class="review-cue">by Lily King — CUE: ME</p>
+            <div class="prose-measure">
+              <p>Sometimes it felt overwhelming, just how long life can take. You're 15, then you're almost 30, but even then it feels like you've been here too long, but not long enough. The longer I'm here, the more mistakes I pile up, god don't let them catch me.</p>
+            </div>
+            <div class="review-footer">
+              <a href="https://www.goodreads.com/review/show/8616243199" target="_blank" rel="noopener noreferrer">Read on Goodreads ↗</a>
+              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank" rel="noopener noreferrer">View all my reviews on Goodreads</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review: The Agony of Eros -->
+        <article class="grid-12 grid-align-start review-row">
+          <div class="col-4 slab-dark review-meta-slab">
+            <div class="review-meta-head">
+              <span class="mono-meta">REEL 04</span>
+              <time class="mono-meta" datetime="2025-02-14">14-02-2025</time>
+            </div>
+            <div class="review-meta-body">
+              <a class="review-poster-link" href="https://www.goodreads.com/book/show/34848070-the-agony-of-eros" target="_blank" rel="noopener noreferrer">
+                <img class="review-poster" alt="The Agony of Eros cover" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492050857l/34848070._SX98_.jpg" loading="lazy" decoding="async" />
+              </a>
+              <div class="review-meta-details">
+                <span class="rating-pill">3 OF 5 STARS</span>
+                <p class="mono-meta review-meta-tag">BOOK // GOODREADS</p>
+                <a class="review-meta-link" href="https://www.goodreads.com/review/show/7319771561" target="_blank" rel="noopener noreferrer">LOG ENTRY ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-8 slab-paper review-body-slab">
+            <h2 class="section-heading">
+              <a class="review-title-link" href="https://www.goodreads.com/review/show/7319771561" target="_blank" rel="noopener noreferrer">
+                THE AGONY OF EROS
+              </a>
+            </h2>
+            <p class="review-cue">by Byung-Chul Han — CUE: ME</p>
+            <div class="prose-measure">
+              <p>Low-key, reads more like an extract from a dissertation than something meant for everyone to read and explore the ideas presented.</p>
+              <p>I enjoyed the central theme of experiencing Eros through the negative. The idea of abandoning the self in pursuit of the Other has always been attractive to me, but there is an underlying danger. For the endeavour to succeed, requires mutual self-destruction, without it, what are you left with but violence?</p>
+            </div>
+            <div class="review-footer">
+              <a href="https://www.goodreads.com/review/show/7319771561" target="_blank" rel="noopener noreferrer">Read on Goodreads ↗</a>
+              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank" rel="noopener noreferrer">View all my reviews on Goodreads</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review: The Writing Life -->
+        <article class="grid-12 grid-align-start review-row">
+          <div class="col-4 slab-dark review-meta-slab">
+            <div class="review-meta-head">
+              <span class="mono-meta">REEL 05</span>
+              <time class="mono-meta" datetime="2024-12-29">29-12-2024</time>
+            </div>
+            <div class="review-meta-body">
+              <a class="review-poster-link" href="https://www.goodreads.com/book/show/12530.The_Writing_Life" target="_blank" rel="noopener noreferrer">
+                <img class="review-poster" alt="The Writing Life cover" src="https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1418306701l/12530._SX98_.jpg" loading="lazy" decoding="async" />
+              </a>
+              <div class="review-meta-details">
+                <span class="rating-pill">3 OF 5 STARS</span>
+                <p class="mono-meta review-meta-tag">BOOK // GOODREADS</p>
+                <a class="review-meta-link" href="https://www.goodreads.com/review/show/7132380270" target="_blank" rel="noopener noreferrer">LOG ENTRY ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-8 slab-paper review-body-slab">
+            <h2 class="section-heading">
+              <a class="review-title-link" href="https://www.goodreads.com/review/show/7132380270" target="_blank" rel="noopener noreferrer">
+                THE WRITING LIFE
+              </a>
+            </h2>
+            <p class="review-cue">by Annie Dillard — CUE: ME</p>
+            <div class="prose-measure">
+              <p>At first, I wasn't really on board with the thesis of the book. I started reading it while waiting for my sister to get her prescriptions from the optometrist at a government hospital. And, sitting there amidst all the need, the descriptions of writing as this harrowing and dangerous endeavor felt ridiculous if not insensitive.</p>
+              <p>Now far away from the hospital, finishing it on a Sunday morning with what was probably the capstone anecdote, of the geology professor stunt pilot, David Rahm, I see the urgency. The title of the book is the writing life. And though the instrument of inspection is writing, the book is about life itself.</p>
+            </div>
+            <div class="review-footer">
+              <a href="https://www.goodreads.com/review/show/7132380270" target="_blank" rel="noopener noreferrer">Read on Goodreads ↗</a>
+              <a href="https://www.goodreads.com/review/list/37300850-plamedi-luis" target="_blank" rel="noopener noreferrer">View all my reviews on Goodreads</a>
+            </div>
+          </div>
+        </article>
+
+        <section class="grid-12" aria-label="Screenplay Logs">
           <!-- Log 1: Its done -->
-          <article>
-            <time>27-11-2024</time>
-            <h3>EXT. I DONT REMEMBER WHERE — NIGHT</h3>
-            <div class="parenthetical" style="text-align:left;">Its done:</div>
-            <p>
-              “C'est fini”
-            </p>
+          <article class="col-6 slab-dark log-slab">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <span class="mono-slug">EXT. I DONT REMEMBER WHERE — NIGHT</span>
+              <time class="mono-meta" datetime="2024-11-27">27-11-2024</time>
+            </div>
+            <p class="mono-meta" style="margin-top:0.35rem;font-style:italic;">Its done:</p>
+            <p class="log-quote">“C'est fini”</p>
           </article>
 
           <!-- Log 2: Infinite astral markings -->
-          <article>
-            <time>26-11-2024</time>
-            <h3>INT. IN YOUR WALLS — DAY</h3>
-            <div class="parenthetical" style="text-align:left;">infinite astral markings:</div>
-            <p>
-              “It probably isn't good for you, if your heart always feels like it's about to explode.”
-            </p>
+          <article class="col-6 slab-dark slab-alt log-slab">
+            <div style="display:flex;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+              <span class="mono-slug">INT. IN YOUR WALLS — DAY</span>
+              <time class="mono-meta" datetime="2024-11-26">26-11-2024</time>
+            </div>
+            <p class="mono-meta" style="margin-top:0.35rem;font-style:italic;">infinite astral markings:</p>
+            <p class="log-quote">“It probably isn't good for you, if your heart always feels like it's about to explode.”</p>
           </article>
-
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
 
     <script src="src/main.js"></script>

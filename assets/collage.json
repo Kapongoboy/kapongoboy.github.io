@@ -1,0 +1,98 @@
+[
+  {
+    "id": "portrait",
+    "label": "Painted Self-Portrait",
+    "src": "./assets/portrait.webp",
+    "w": 1253,
+    "h": 1467,
+    "invert": false
+  },
+  {
+    "id": "eyes",
+    "label": "Ink Eyes Sketch",
+    "src": "./assets/sitesigh-cropped-old.webp",
+    "w": 1803,
+    "h": 1236,
+    "invert": false
+  },
+  {
+    "id": "flowers",
+    "label": "Flowers — Petals",
+    "src": "./assets/manga/flowers-petals.webp",
+    "w": 1024,
+    "h": 716,
+    "invert": true
+  },
+  {
+    "id": "umbrellas",
+    "label": "Punpun — Umbrellas",
+    "src": "./assets/manga/punpun-umbrellas.webp",
+    "w": 1024,
+    "h": 694,
+    "invert": true
+  },
+  {
+    "id": "armor",
+    "label": "Berserk — Armor",
+    "src": "./assets/manga/berserk-armor.webp",
+    "w": 767,
+    "h": 1024,
+    "invert": true
+  },
+  {
+    "id": "beach",
+    "label": "Berserk — Beach",
+    "src": "./assets/manga/berserk-beach.webp",
+    "w": 687,
+    "h": 1024,
+    "invert": true
+  },
+  {
+    "id": "itsme",
+    "label": "Orange Room Portrait",
+    "src": "./assets/itsme (2).jpg",
+    "w": 778,
+    "h": 757,
+    "invert": false
+  },
+  {
+    "id": "stars",
+    "label": "Punpun — Stars",
+    "src": "./assets/manga/punpun-stars.webp",
+    "w": 960,
+    "h": 684,
+    "invert": false
+  },
+  {
+    "id": "plamedi",
+    "label": "Film Grain Profile",
+    "src": "./assets/plamedi.png",
+    "w": 576,
+    "h": 576,
+    "invert": false
+  },
+  {
+    "id": "bridge",
+    "label": "Punpun — Bridge",
+    "src": "./assets/manga/punpun-bridge.webp",
+    "w": 757,
+    "h": 910,
+    "invert": true
+  },
+  {
+    "id": "drama",
+    "label": "The Drama (2026)",
+    "src": "./assets/the-drama.jpg",
+    "w": 196,
+    "h": 294,
+    "invert": false
+  },
+  {
+    "id": "moonlight",
+    "label": "Moonlight (2016)",
+    "src": "./assets/moonlight.jpg",
+    "w": 196,
+    "h": 294,
+    "invert": false
+  }
+]
